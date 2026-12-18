@@ -1413,7 +1413,146 @@
     opacity: 1;
     transform: translate(-50%, 0);
   }
+  /* ==================== PC & Tablet Adaptive Patch (Zero JS Change) ==================== */
+  @media (min-width: 768px) {
+    :root {
+      --app-max-width: 100%;
+      --reading-col: 820px;
+      --topbar-height: 58px;
+      --touch-min: 40px;
+    }
 
+    /* 1. 取消 430px 手机壳限制，极光背景全屏铺展 */
+    .app-shell {
+      max-width: none;
+      width: 100%;
+    }
+
+    /* 2. 顶部栏舒适左右留白 */
+    .topbar {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .topbar-title {
+      max-width: 680px;
+    }
+
+    /* 3. 消息列表：背景全宽可滚，内容居中对齐至 820px */
+    .message-list {
+      padding-top: 24px;
+      padding-bottom: 28px;
+      padding-left: max(24px, calc((100% - var(--reading-col)) / 2));
+      padding-right: max(24px, calc((100% - var(--reading-col)) / 2));
+      gap: 24px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+    .message-list::-webkit-scrollbar {
+      display: block;
+      width: 6px;
+    }
+    .message-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .message-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+    .message-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 4. 欢迎页与气泡在宽屏下的比例优化 */
+    .welcome-sub {
+      max-width: 460px;
+      font-size: 14.5px;
+    }
+    .msg-user-bubble {
+      max-width: 72%;
+      padding: 11px 16px;
+    }
+    .ai-content {
+      line-height: 1.75;
+    }
+
+    /* 5. “回到底部”按钮对齐居中阅读栏右边缘 */
+    .scroll-bottom-btn {
+      right: max(24px, calc((100% - var(--reading-col)) / 2));
+      bottom: 16px;
+    }
+
+    /* 6. 底部 Dock 内容居中收束，毛玻璃底栏仍保持全屏通栏 */
+    .quick-actions,
+    .composer-row {
+      padding-left: max(24px, calc((100% - var(--reading-col)) / 2));
+      padding-right: max(24px, calc((100% - var(--reading-col)) / 2));
+    }
+    .quote-preview {
+      margin-left: max(24px, calc((100% - var(--reading-col)) / 2));
+      margin-right: max(24px, calc((100% - var(--reading-col)) / 2));
+    }
+    .composer-input {
+      max-height: 140px;
+    }
+
+    /* 7. BottomSheet 在 PC 端变为居中圆角弹窗 */
+    .bottom-sheet {
+      left: 50%;
+      right: auto;
+      bottom: auto;
+      top: 50%;
+      width: min(440px, calc(100vw - 48px));
+      max-height: min(78vh, 640px);
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -46%) scale(0.96);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .bottom-sheet.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .sheet-handle {
+      display: none;
+    }
+
+    /* 8. 桌面端鼠标悬停微交互 */
+    .quick-chip:hover {
+      background: color-mix(in srgb, var(--chip-color) 18%, transparent);
+      border-color: color-mix(in srgb, var(--chip-color) 55%, transparent);
+    }
+    .composer-attach:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+    .citation-toggle:hover {
+      background: var(--bg-surface-hover);
+    }
+    .scroll-bottom-btn:hover {
+      background: rgba(34, 43, 64, 0.96);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    /* 9. 桌面端隐藏左滑返回提示 */
+    .edge-back-hint {
+      display: none;
+    }
+  }
+
+  /* 超宽屏 / 大尺寸 PC 显示器再适当放宽阅读列 */
+  @media (min-width: 1200px) {
+    :root {
+      --reading-col: 880px;
+    }
+    .message-list {
+      padding-top: 32px;
+    }
+  }
   /* Reduced Motion: keep chunk fade-in only; disable blur, rise, glow, trails & rotation */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
