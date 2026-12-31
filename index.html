@@ -1131,10 +1131,11 @@
     );
   }
 
-  .composer-capsule::before {
+    .composer-capsule::before {
     inset: -1px;
     padding: 1.5px;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     animation: auroraSpin var(--ring-spin-idle) linear infinite;
@@ -1413,6 +1414,497 @@
     opacity: 1;
     transform: translate(-50%, 0);
   }
+
+  /* ==================== Page Viewport & Slide Transitions ==================== */
+  .view-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .page-view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-base);
+    will-change: transform;
+    z-index: 2;
+  }
+  .page-view.is-transparent-bg {
+    background: transparent;
+  }
+  .page-view.enter-from-right {
+    animation: pageSlideInRight 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 5;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.42);
+  }
+  .page-view.exit-to-right {
+    animation: pageSlideOutRight 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 5;
+    pointer-events: none;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.42);
+  }
+  .page-view.enter-from-left {
+    animation: pageSlideInLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 3;
+  }
+  .page-view.exit-to-left {
+    animation: pageSlideOutLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 3;
+    pointer-events: none;
+  }
+  @keyframes pageSlideInRight {
+    from { transform: translate3d(100%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes pageSlideOutRight {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(100%, 0, 0); }
+  }
+  @keyframes pageSlideInLeft {
+    from { transform: translate3d(-26%, 0, 0); opacity: 0.78; }
+    to { transform: translate3d(0, 0, 0); opacity: 1; }
+  }
+  @keyframes pageSlideOutLeft {
+    from { transform: translate3d(0, 0, 0); opacity: 1; }
+    to { transform: translate3d(-26%, 0, 0); opacity: 0.78; }
+  }
+
+  /* ==================== Library Home Page ==================== */
+  .library-topbar {
+    position: relative;
+    flex: none;
+    z-index: 10;
+    padding-top: var(--safe-top);
+    height: calc(var(--topbar-height) + var(--safe-top));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-left: var(--space-lg);
+    padding-right: var(--space-md);
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .library-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .library-brand-text {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .library-upload-btn {
+    min-height: var(--touch-min);
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--aurora-1) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--aurora-1) 36%, transparent);
+    color: var(--text-accent);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .library-upload-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .library-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--space-lg) var(--space-lg) calc(var(--space-xl) + var(--safe-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: none;
+    z-index: 2;
+  }
+  .library-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .library-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 2px 2px;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* Paper Card + Left-Swipe Actions */
+  .paper-item-wrap {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: rgba(14, 18, 28, 0.72);
+    border: 1px solid var(--border-subtle);
+    flex: none;
+  }
+  .paper-swipe-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 148px;
+    display: flex;
+    align-items: stretch;
+  }
+  .paper-swipe-btn {
+    flex: 1;
+    min-width: 74px;
+    min-height: var(--touch-min);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .paper-swipe-btn.is-rename {
+    background: rgba(59, 130, 246, 0.28);
+    color: #DCE8FF;
+  }
+  .paper-swipe-btn.is-delete {
+    background: rgba(239, 68, 68, 0.34);
+    color: #FECACA;
+  }
+
+  .paper-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 10px 14px 14px;
+    background: var(--bg-elevated);
+    transform: translate3d(0, 0, 0);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .paper-card.is-dragging {
+    transition: none;
+  }
+  .paper-card.is-swiped {
+    transform: translate3d(-148px, 0, 0);
+  }
+  .paper-card:active {
+    background: #20293F;
+  }
+  .paper-card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .paper-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .paper-title {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+  .paper-source-badge {
+    flex: none;
+    margin-top: 2px;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  .paper-source-badge.is-sample {
+    color: color-mix(in srgb, var(--chip-formula) 62%, #FFFFFF);
+    background: color-mix(in srgb, var(--chip-formula) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--chip-formula) 34%, transparent);
+  }
+  .paper-source-badge.is-user {
+    color: color-mix(in srgb, var(--chip-sum) 62%, #FFFFFF);
+    background: color-mix(in srgb, var(--chip-sum) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--chip-sum) 34%, transparent);
+  }
+  .paper-sub {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .paper-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .paper-meta-dot {
+    opacity: 0.45;
+  }
+  .paper-more-btn {
+    flex: none;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    border-radius: var(--radius-md);
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+  }
+  .paper-more-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .library-empty {
+    margin: auto 0;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .library-empty-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .library-empty-sub {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 260px;
+  }
+  .library-empty-btn {
+    margin-top: 6px;
+    min-height: var(--touch-min);
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-gradient);
+    color: #FFFFFF;
+    font-size: var(--text-base);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ==================== Upload Progress & Global Error Banner ==================== */
+  .floating-banners {
+    position: absolute;
+    left: var(--space-md);
+    right: var(--space-md);
+    top: calc(var(--topbar-height) + var(--safe-top) + 10px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 35;
+    pointer-events: none;
+  }
+  .floating-banners > * {
+    pointer-events: auto;
+  }
+  .pdf-progress-card {
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    background: rgba(24, 31, 48, 0.94);
+    border: 1px solid color-mix(in srgb, var(--aurora-1) 36%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pdf-progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pdf-progress-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .pdf-progress-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pdf-progress-status {
+    font-size: var(--text-xs);
+    color: var(--text-accent);
+    margin-top: 2px;
+  }
+  .pdf-progress-cancel {
+    flex: none;
+    min-height: 36px;
+    min-width: var(--touch-min);
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+  .pdf-progress-track {
+    width: 100%;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .pdf-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent-gradient);
+    transition: width 160ms ease-out;
+  }
+  .global-error-banner {
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    background: rgba(38, 18, 22, 0.94);
+    border: 1px solid var(--danger-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--danger-text);
+    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .global-error-text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.45;
+  }
+  .global-error-actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .banner-btn {
+    min-width: var(--touch-min);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+  .banner-btn.is-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0 8px;
+  }
+
+  /* ==================== BottomSheet In-Page Rename & Confirm ==================== */
+  .sheet-input {
+    width: 100%;
+    min-height: var(--touch-min);
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: var(--text-base);
+    margin: 6px 0 8px;
+    outline: none;
+  }
+  .sheet-input:focus {
+    border-color: var(--accent-cyan);
+  }
+  .sheet-inline-error {
+    font-size: var(--text-xs);
+    color: var(--danger-text);
+    margin-bottom: 10px;
+  }
+  .sheet-confirm-desc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding: 4px 4px 14px;
+  }
+  .sheet-btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .sheet-btn {
+    flex: 1;
+    min-height: var(--touch-min);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sheet-btn.is-secondary {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+  .sheet-btn.is-primary {
+    background: var(--accent-gradient);
+    color: #FFFFFF;
+  }
+  .sheet-btn.is-danger {
+    background: rgba(239, 68, 68, 0.24);
+    border: 1px solid var(--danger-border);
+    color: #FECACA;
+  }
+  .sheet-item.is-danger {
+    color: var(--danger-text);
+  } 
+
   /* ==================== PC & Tablet Adaptive Patch (Zero JS Change) ==================== */
   @media (min-width: 768px) {
     :root {
@@ -1542,6 +2034,32 @@
     .edge-back-hint {
       display: none;
     }
+
+        .library-topbar {
+      padding-left: max(24px, calc((100% - var(--reading-col)) / 2));
+      padding-right: max(24px, calc((100% - var(--reading-col)) / 2));
+    }
+    .library-scroll {
+      padding-left: max(24px, calc((100% - var(--reading-col)) / 2));
+      padding-right: max(24px, calc((100% - var(--reading-col)) / 2));
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+    .floating-banners {
+      left: max(24px, calc((100% - var(--reading-col)) / 2));
+      right: max(24px, calc((100% - var(--reading-col)) / 2));
+    }
+    .paper-card:hover {
+      background: #20293F;
+    }
+    .paper-more-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+    .library-upload-btn:hover {
+      background: color-mix(in srgb, var(--aurora-1) 20%, transparent);
+      border-color: color-mix(in srgb, var(--aurora-1) 55%, transparent);
+    }
   }
 
   /* 超宽屏 / 大尺寸 PC 显示器再适当放宽阅读列 */
@@ -1581,12 +2099,23 @@
     .composer-capsule::after {
       opacity: 0 !important;
     }
+    .page-view,
+    .paper-card {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 </style>
+
+<!-- pdf.js 3.11.174 (UMD, cdnjs) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
 </head>
 <body>
 <canvas class="trail-canvas" id="auroraTrailCanvas" aria-hidden="true"></canvas>
 <div class="app-shell" id="appRoot" data-state="idle"></div>
+
+<input type="file" id="pdfFileInput" accept=".pdf,application/pdf" hidden />
 
 <script>
   /* ==================== Brand Logo Constants ==================== */
@@ -1627,6 +2156,39 @@
     doneAfterglowMs: 1200,
     skeletonDissolveMs: 250
   };
+  
+    const APP_CONFIG = {
+    storageKeyV2: 'aurora_app_state_v2',
+    storageKeyV1: 'aurora_app_state_v1',
+    stateVersion: 2,
+    draftSaveDebounceMs: 250,
+    toastDurationMs: 1800,
+    pageTransitionMs: 280,
+    longPressMs: 480,
+    swipeActionWidthPx: 148,
+    swipeOpenThresholdPx: 56,
+    swipeBackEdgePx: 24,
+    swipeBackTriggerPx: 72,
+    maxTitleLength: 80,
+    pdf: {
+      version: '3.11.174',
+      libUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+      workerUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+      loadTimeoutMs: 15000,
+      maxFileSizeBytes: 30 * 1024 * 1024, // 30MB
+      maxPages: 200,
+      minExtractedChars: 20,              // 低于此字数视为扫描版图片型 PDF
+      lineMergeToleranceFactor: 0.45,     // 同一行 Y 坐标容差系数
+      paragraphGapFactor: 1.45,           // 行距超过此倍数视为新段落
+      maxChunkChars: 1200,                // 单段落软切分上限
+      yieldEveryPages: 1                  // 每解析 N 页让出主线程刷新进度
+    },
+    idb: {
+      dbName: 'aurora_papers_db',
+      dbVersion: 1,
+      chunksStore: 'paper_chunks'
+    }
+  };
 
   // Sync STREAM tokens to CSS custom properties
   (() => {
@@ -1649,11 +2211,17 @@
   }
 
   /* ==================== Mock Papers & Local QA Knowledge Base ==================== */
-  const PAPERS = [
+    const PAPERS = [
     {
       id: 'attention-2017',
       title: 'Attention Is All You Need.pdf',
       authors: 'Vaswani et al. · NeurIPS 2017',
+      fileName: 'Attention Is All You Need.pdf',
+      sourceType: 'sample',
+      uploadedAt: null,
+      pageCount: 15,
+      chunkCount: 0,
+      sizeBytes: 0,
       initialMessages: [
         {
           id: 'init-u1',
@@ -1680,12 +2248,24 @@
       id: 'bert-2018',
       title: 'BERT: Pre-training of Deep Bidirectional Transformers.pdf',
       authors: 'Devlin et al. · NAACL 2019',
+      fileName: 'BERT.pdf',
+      sourceType: 'sample',
+      uploadedAt: null,
+      pageCount: 16,
+      chunkCount: 0,
+      sizeBytes: 0,
       initialMessages: []
     },
     {
       id: 'ddpm-2020',
       title: 'Denoising Diffusion Probabilistic Models.pdf',
       authors: 'Ho et al. · NeurIPS 2020',
+      fileName: 'DDPM.pdf',
+      sourceType: 'sample',
+      uploadedAt: null,
+      pageCount: 12,
+      chunkCount: 0,
+      sizeBytes: 0,
       initialMessages: []
     }
   ];
@@ -1813,25 +2393,83 @@
 
   /* ==================== Centralized State & Unified State Driver ==================== */
   const STORAGE_KEY = 'aurora_app_state_v1';
-  const urlParams = new URLSearchParams(window.location.search);
+    const urlParams = new URLSearchParams(window.location.search);
   const demoScenario = urlParams.get('demo') || '';
   const appRoot = document.getElementById('appRoot');
 
   const store = {
+    currentView: demoScenario ? 'chat' : 'library', // 'library' | 'chat'
+    papers: [],
+    conversations: {}, // { [paperId]: { messages, currentMode, draft, quotedText } }
     currentPaperId: PAPERS[0].id,
-    messages: [],
     uiState: 'idle', // 'idle' | 'focus' | 'generating' | 'done'
     inputFocused: false,
-    currentMode: '',
-    quotedText: '',
     sheetOpen: false,
-    sheetView: 'menu',
+    sheetView: 'menu', // 'menu' | 'about' | 'confirmNewChat' | 'paperActions' | 'renamePaper' | 'confirmDeletePaper'
+    sheetTargetPaperId: null,
+    renameError: '',
     contextMenuMsgId: null,
+    swipeOpenPaperId: null,
     activeAbortId: 0,
-    activeStreamController: null
+    activeStreamController: null,
+    uploadState: null, // { fileName, statusText, currentPage, totalPages, cancelRequested, loadingTask }
+    lastFailedFile: null,
+    appError: null // { message, retryFn }
   };
 
+  // Keep existing streaming/chat functions seamlessly scoped to active paper conversation
+  function ensureConversation(paperId) {
+    if (!paperId) return null;
+    if (!store.conversations[paperId]) {
+      store.conversations[paperId] = {
+        messages: [],
+        currentMode: '',
+        draft: '',
+        quotedText: ''
+      };
+    }
+    return store.conversations[paperId];
+  }
+
+  function getActiveConv() {
+    return ensureConversation(store.currentPaperId);
+  }
+
+  Object.defineProperties(store, {
+    messages: {
+      get() {
+        const conv = getActiveConv();
+        return conv ? conv.messages : [];
+      },
+      set(val) {
+        const conv = getActiveConv();
+        if (conv) conv.messages = Array.isArray(val) ? val : [];
+      }
+    },
+    currentMode: {
+      get() {
+        const conv = getActiveConv();
+        return conv ? conv.currentMode : '';
+      },
+      set(val) {
+        const conv = getActiveConv();
+        if (conv) conv.currentMode = val || '';
+      }
+    },
+    quotedText: {
+      get() {
+        const conv = getActiveConv();
+        return conv ? conv.quotedText : '';
+      },
+      set(val) {
+        const conv = getActiveConv();
+        if (conv) conv.quotedText = val || '';
+      }
+    }
+  });
+
   let doneResetTimer = null;
+  let draftSaveTimer = null;
 
   function setAppState(nextState) {
     clearTimeout(doneResetTimer);
@@ -1849,8 +2487,87 @@
     }
   }
 
+  function cloneSamplePapers() {
+    return PAPERS.map(p => ({
+      id: p.id,
+      title: p.title,
+      authors: p.authors,
+      fileName: p.fileName,
+      sourceType: p.sourceType,
+      uploadedAt: p.uploadedAt,
+      pageCount: p.pageCount,
+      chunkCount: p.chunkCount,
+      sizeBytes: p.sizeBytes
+    }));
+  }
+
+  function buildInitialConversations() {
+    const convs = {};
+    PAPERS.forEach(p => {
+      convs[p.id] = {
+        messages: JSON.parse(JSON.stringify(p.initialMessages || [])),
+        currentMode: '',
+        draft: '',
+        quotedText: ''
+      };
+    });
+    return convs;
+  }
+
+  function getPaperById(paperId) {
+    return store.papers.find(p => p.id === paperId) || null;
+  }
+
   function getCurrentPaper() {
-    return PAPERS.find(p => p.id === store.currentPaperId) || PAPERS[0];
+    return getPaperById(store.currentPaperId) || store.papers[0] || {
+      id: 'empty',
+      title: BRAND.name,
+      authors: '',
+      fileName: '',
+      sourceType: 'sample',
+      uploadedAt: null
+    };
+  }
+
+  function isQuotaError(err) {
+    return Boolean(
+      err && (
+        err.name === 'QuotaExceededError' ||
+        err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+        err.code === 22 ||
+        err.code === 1014
+      )
+    );
+  }
+
+  function sanitizeMessagesForSave(msgs) {
+    return (Array.isArray(msgs) ? msgs : [])
+      .filter(m => m && !m.streaming)
+      .map(m => ({ ...m, dissolvingSkeleton: false }));
+  }
+
+  function migrateStateFromV1() {
+    try {
+      const rawV1 = localStorage.getItem(APP_CONFIG.storageKeyV1);
+      if (!rawV1) return false;
+      const parsed = JSON.parse(rawV1);
+      if (!parsed || !Array.isArray(parsed.messages)) return false;
+
+      store.papers = cloneSamplePapers();
+      store.conversations = buildInitialConversations();
+      const targetId = getPaperById(parsed.currentPaperId) ? parsed.currentPaperId : PAPERS[0].id;
+      store.currentPaperId = targetId;
+      store.conversations[targetId] = {
+        messages: sanitizeMessagesForSave(parsed.messages),
+        currentMode: parsed.currentMode || '',
+        draft: '',
+        quotedText: ''
+      };
+      savePersistedState();
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   function loadPersistedState() {
@@ -1859,44 +2576,586 @@
       return;
     }
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.messages)) {
-          store.currentPaperId = parsed.currentPaperId || PAPERS[0].id;
-          store.messages = parsed.messages.map(m => ({ ...m, streaming: false, dissolvingSkeleton: false }));
-          store.currentMode = parsed.currentMode || '';
+      const rawV2 = localStorage.getItem(APP_CONFIG.storageKeyV2);
+      if (rawV2) {
+        const parsed = JSON.parse(rawV2);
+        if (parsed && parsed.version === APP_CONFIG.stateVersion && Array.isArray(parsed.papers)) {
+          store.papers = parsed.papers;
+          store.conversations = {};
+          const rawConvs = parsed.conversations || {};
+          store.papers.forEach(p => {
+            const c = rawConvs[p.id];
+            store.conversations[p.id] = {
+              messages: sanitizeMessagesForSave(c && c.messages),
+              currentMode: (c && c.currentMode) || '',
+              draft: (c && c.draft) || '',
+              quotedText: (c && c.quotedText) || ''
+            };
+          });
+          store.currentPaperId = (parsed.activePaperId && getPaperById(parsed.activePaperId))
+            ? parsed.activePaperId
+            : (store.papers[0] ? store.papers[0].id : null);
           return;
         }
       }
-    } catch (_) {}
-    store.messages = JSON.parse(JSON.stringify(getCurrentPaper().initialMessages));
+    } catch (err) {
+      store.appError = {
+        message: '本地对话记录读取失败，已回退到默认状态。',
+        retryFn: () => {
+          store.appError = null;
+          loadPersistedState();
+          renderApp();
+        }
+      };
+    }
+
+    if (migrateStateFromV1()) return;
+
+    store.papers = cloneSamplePapers();
+    store.conversations = buildInitialConversations();
+    store.currentPaperId = PAPERS[0].id;
   }
 
   function savePersistedState() {
-    if (demoScenario) return;
+    if (demoScenario) return true;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        currentPaperId: store.currentPaperId,
-        messages: store.messages.filter(m => !m.streaming).map(m => ({
-          ...m,
-          dissolvingSkeleton: false
-        })),
-        currentMode: store.currentMode
+      const cleanConvs = {};
+      store.papers.forEach(p => {
+        const c = store.conversations[p.id];
+        cleanConvs[p.id] = {
+          messages: sanitizeMessagesForSave(c && c.messages),
+          currentMode: (c && c.currentMode) || '',
+          draft: (c && c.draft) || '',
+          quotedText: (c && c.quotedText) || ''
+        };
+      });
+      localStorage.setItem(APP_CONFIG.storageKeyV2, JSON.stringify({
+        version: APP_CONFIG.stateVersion,
+        activePaperId: store.currentPaperId,
+        papers: store.papers,
+        conversations: cleanConvs
       }));
-    } catch (_) {}
+      return true;
+    } catch (err) {
+      store.appError = {
+        message: isQuotaError(err)
+          ? '本地存储空间已满，改动未能保存。请删除部分旧论文后重试。'
+          : '保存本地记录失败，请检查浏览器存储权限后重试。',
+        retryFn: () => {
+          if (savePersistedState()) {
+            store.appError = null;
+            renderOverlays();
+            showToast('已重新保存');
+          } else {
+            renderOverlays();
+          }
+        }
+      };
+      renderOverlays();
+      return false;
+    }
+  }
+
+  function scheduleDraftSave() {
+    clearTimeout(draftSaveTimer);
+    draftSaveTimer = setTimeout(() => {
+      savePersistedState();
+    }, APP_CONFIG.draftSaveDebounceMs);
   }
 
   function initDemoScenario(mode) {
-    const paper = getCurrentPaper();
+    store.papers = cloneSamplePapers();
+    store.conversations = buildInitialConversations();
+    store.currentPaperId = PAPERS[0].id;
+    store.currentView = 'chat';
     if (mode === 'greeting') {
       store.messages = [{ id: 'demo-u1', role: 'user', content: '你好' }];
     } else if (mode === 'long') {
       store.messages = [{ id: 'demo-u1', role: 'user', content: '详细解析一下 Multi-Head Attention 的原理与参数设置' }];
     } else if (mode === 'error') {
       store.messages = [{ id: 'demo-u1', role: 'user', content: '总结这篇论文的核心贡献' }];
-    } else {
-      store.messages = JSON.parse(JSON.stringify(paper.initialMessages));
+    }
+  }
+
+  /* ==================== IndexedDB Storage for Paper Chunks ==================== */
+  let chunksDbPromise = null;
+
+  function openChunksDB() {
+    if (chunksDbPromise) return chunksDbPromise;
+    chunksDbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) {
+        reject(new Error('当前浏览器不支持 IndexedDB 存储。'));
+        return;
+      }
+      try {
+        const req = indexedDB.open(APP_CONFIG.idb.dbName, APP_CONFIG.idb.dbVersion);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(APP_CONFIG.idb.chunksStore)) {
+            db.createObjectStore(APP_CONFIG.idb.chunksStore, { keyPath: 'paperId' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => {
+          chunksDbPromise = null;
+          reject(req.error || new Error('IndexedDB 打开失败。'));
+        };
+      } catch (err) {
+        chunksDbPromise = null;
+        reject(err);
+      }
+    });
+    return chunksDbPromise;
+  }
+
+  async function savePaperChunks(paperId, chunks) {
+    const db = await openChunksDB();
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = db.transaction(APP_CONFIG.idb.chunksStore, 'readwrite');
+        const storeObj = tx.objectStore(APP_CONFIG.idb.chunksStore);
+        storeObj.put({ paperId, chunks, updatedAt: Date.now() });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('段落数据写入失败。'));
+        tx.onabort = () => reject(tx.error || new Error('段落数据写入中止。'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  async function getPaperChunks(paperId) {
+    try {
+      const db = await openChunksDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(APP_CONFIG.idb.chunksStore, 'readonly');
+        const req = tx.objectStore(APP_CONFIG.idb.chunksStore).get(paperId);
+        req.onsuccess = () => resolve(req.result ? req.result.chunks : []);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function deletePaperChunks(paperId) {
+    try {
+      const db = await openChunksDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(APP_CONFIG.idb.chunksStore, 'readwrite');
+        tx.objectStore(APP_CONFIG.idb.chunksStore).delete(paperId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
+
+  /* ==================== Local PDF Upload & Text Extraction (pdf.js 3.11.174) ==================== */
+  const pdfRuntime = {
+    blobWorkerUrl: null,
+    mainThreadWorkerLoaded: false
+  };
+
+  function loadScriptWithTimeout(url, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${url}"]`);
+      if (existing && existing.dataset.loaded === '1') {
+        resolve();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = url;
+      script.async = true;
+      const timer = setTimeout(() => {
+        script.remove();
+        reject(new Error('PDF 解析组件加载超时'));
+      }, timeoutMs);
+      script.onload = () => {
+        clearTimeout(timer);
+        script.dataset.loaded = '1';
+        resolve();
+      };
+      script.onerror = () => {
+        clearTimeout(timer);
+        script.remove();
+        reject(new Error('PDF 解析组件加载失败'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function ensurePdfJsReady() {
+    if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+      return window.pdfjsLib;
+    }
+    await loadScriptWithTimeout(APP_CONFIG.pdf.libUrl, APP_CONFIG.pdf.loadTimeoutMs);
+    if (!window.pdfjsLib) {
+      throw new Error('pdf.js 初始化失败');
+    }
+    return window.pdfjsLib;
+  }
+
+  async function getBlobWorkerUrl() {
+    if (pdfRuntime.blobWorkerUrl) return pdfRuntime.blobWorkerUrl;
+    const resp = await fetch(APP_CONFIG.pdf.workerUrl);
+    if (!resp.ok) throw new Error('Worker 脚本拉取失败');
+    const code = await resp.text();
+    const blob = new Blob([code], { type: 'text/javascript' });
+    pdfRuntime.blobWorkerUrl = URL.createObjectURL(blob);
+    return pdfRuntime.blobWorkerUrl;
+  }
+
+  async function ensureMainThreadPdfWorker() {
+    if (window.pdfjsWorker || pdfRuntime.mainThreadWorkerLoaded) return;
+    await loadScriptWithTimeout(APP_CONFIG.pdf.workerUrl, APP_CONFIG.pdf.loadTimeoutMs);
+    pdfRuntime.mainThreadWorkerLoaded = true;
+  }
+
+  function isWorkerError(err) {
+    if (!err) return false;
+    if (err.name === 'InvalidPDFException' || err.name === 'PasswordException') return false;
+    const msg = `${err.name || ''} ${err.message || ''}`;
+    return /worker|securityerror|origin|cors|failed to fetch|networkerror|setting up fake/i.test(msg);
+  }
+
+  async function openPdfWithFallback(pdfjsLib, rawBytes, uploadState) {
+    const isFileProtocol = window.location.protocol === 'file:';
+    const strategies = isFileProtocol
+      ? ['blob', 'main-thread']
+      : ['cdn', 'blob', 'main-thread'];
+
+    let lastErr = null;
+    for (const mode of strategies) {
+      if (uploadState.cancelRequested) {
+        const cancelErr = new Error('USER_CANCELLED');
+        cancelErr.code = 'USER_CANCELLED';
+        throw cancelErr;
+      }
+      try {
+        if (mode === 'cdn') {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = APP_CONFIG.pdf.workerUrl;
+        } else if (mode === 'blob') {
+          const blobUrl = await getBlobWorkerUrl();
+          pdfjsLib.GlobalWorkerOptions.workerSrc = blobUrl;
+        } else if (mode === 'main-thread') {
+          // 注入主线程 UMD worker 脚本，配合 file:// 下 SecurityError 自动回退为 fake worker
+          await ensureMainThreadPdfWorker();
+          pdfjsLib.GlobalWorkerOptions.workerSrc = APP_CONFIG.pdf.workerUrl;
+        }
+
+        // 传入 slice() 防止 Worker 转移导致 ArrayBuffer detached
+        const loadingTask = pdfjsLib.getDocument({
+          data: rawBytes.slice(),
+          stopAtErrors: false,
+          isEvalSupported: false,
+          verbosity: 0
+        });
+        uploadState.loadingTask = loadingTask;
+        const pdfDoc = await loadingTask.promise;
+        return pdfDoc;
+      } catch (err) {
+        lastErr = err;
+        if (uploadState.cancelRequested) throw err;
+        if (!isWorkerError(err)) throw err;
+      }
+    }
+    throw lastErr || new Error('PDF Worker 初始化失败');
+  }
+
+  function shouldInsertSpaceBetween(prevStr, nextStr) {
+    if (!prevStr || !nextStr) return false;
+    const prevEnd = prevStr[prevStr.length - 1];
+    const nextStart = nextStr[0];
+    if (/\s/.test(prevEnd) || /\s/.test(nextStart)) return false;
+    const cjk = /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/;
+    if (cjk.test(prevEnd) && cjk.test(nextStart)) return false;
+    return true;
+  }
+
+  function extractPageParagraphs(textContent, pageNum, paperId) {
+    const items = (textContent && Array.isArray(textContent.items)) ? textContent.items : [];
+    const lines = [];
+
+    for (const item of items) {
+      if (!item || typeof item.str !== 'string' || !item.str.trim()) continue;
+      const tr = item.transform || [1, 0, 0, 1, 0, 0];
+      const x = Number(tr[4]) || 0;
+      const y = Number(tr[5]) || 0;
+      const h = Math.max(8, Math.abs(item.height || tr[3] || 10));
+      const w = Math.max(0, Number(item.width) || 0);
+
+      let matchedLine = null;
+      for (let i = lines.length - 1; i >= Math.max(0, lines.length - 6); i--) {
+        const line = lines[i];
+        const tol = Math.max(line.h, h) * APP_CONFIG.pdf.lineMergeToleranceFactor;
+        if (Math.abs(line.y - y) <= tol) {
+          matchedLine = line;
+          break;
+        }
+      }
+      if (matchedLine) {
+        matchedLine.parts.push({ x, w, h, str: item.str });
+        matchedLine.h = Math.max(matchedLine.h, h);
+      } else {
+        lines.push({ y, h, parts: [{ x, w, h, str: item.str }] });
+      }
+    }
+
+    if (lines.length === 0) return [];
+
+    lines.sort((a, b) => b.y - a.y);
+    const mergedLines = lines.map(line => {
+      line.parts.sort((a, b) => a.x - b.x);
+      let text = '';
+      let prevEndX = null;
+      for (const p of line.parts) {
+        const clean = p.str.replace(/\s+/g, ' ');
+        if (!text) {
+          text = clean.trimStart();
+        } else {
+          const gap = prevEndX !== null ? p.x - prevEndX : 0;
+          const needSpace = (gap > p.h * 0.18 || clean.startsWith(' ')) && shouldInsertSpaceBetween(text, clean);
+          text += (needSpace ? ' ' : '') + clean.trimStart();
+        }
+        prevEndX = p.x + p.w;
+      }
+      return {
+        y: line.y,
+        h: line.h,
+        minX: line.parts[0].x,
+        text: text.trim()
+      };
+    }).filter(l => l.text.length > 0);
+
+    if (mergedLines.length === 0) return [];
+
+    const heights = mergedLines.map(l => l.h).sort((a, b) => a - b);
+    const medianH = heights[Math.floor(heights.length / 2)] || 12;
+    const rawParas = [];
+    let curr = '';
+    let prevLine = null;
+
+    const flushPara = () => {
+      const cleaned = curr.replace(/\s+/g, ' ').trim();
+      if (cleaned) rawParas.push(cleaned);
+      curr = '';
+    };
+
+    for (const line of mergedLines) {
+      if (!prevLine) {
+        curr = line.text;
+      } else {
+        const verticalGap = prevLine.y - line.y;
+        const isGapBreak = verticalGap > medianH * APP_CONFIG.pdf.paragraphGapFactor;
+        const isOverLong = curr.length >= APP_CONFIG.pdf.maxChunkChars && /[。！？.!?]$/.test(prevLine.text);
+        if (isGapBreak || isOverLong) {
+          flushPara();
+          curr = line.text;
+        } else if (/[A-Za-z]-$/.test(curr) && /^[a-z]/.test(line.text)) {
+          curr = curr.slice(0, -1) + line.text;
+        } else {
+          curr += (shouldInsertSpaceBetween(curr, line.text) ? ' ' : '') + line.text;
+        }
+      }
+      prevLine = line;
+    }
+    flushPara();
+
+    return rawParas.map((text, idx) => ({
+      id: `${paperId}-p${pageNum}-c${idx + 1}`,
+      page: pageNum,
+      text
+    }));
+  }
+
+  function triggerPdfUpload() {
+    const fileInput = document.getElementById('pdfFileInput');
+    if (!fileInput) return;
+    if (store.uploadState) {
+      showToast('当前已有 PDF 正在解析中');
+      return;
+    }
+    fileInput.value = '';
+    fileInput.click();
+  }
+
+  function cancelPdfUpload() {
+    if (!store.uploadState) return;
+    store.uploadState.cancelRequested = true;
+    const task = store.uploadState.loadingTask;
+    if (task && typeof task.destroy === 'function') {
+      task.destroy().catch(() => {});
+    }
+    store.uploadState = null;
+    renderOverlays();
+    showToast('已取消解析');
+  }
+
+  function retryLastUpload() {
+    if (store.lastFailedFile) {
+      const f = store.lastFailedFile;
+      store.appError = null;
+      renderOverlays();
+      processPdfFile(f);
+    }
+  }
+
+  async function processPdfFile(file) {
+    if (!file) return;
+    const isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    if (!isPdf) {
+      store.lastFailedFile = null;
+      store.appError = { message: '请选择 PDF 格式的文件（.pdf）。', retryFn: () => triggerPdfUpload() };
+      renderOverlays();
+      return;
+    }
+    if (file.size > APP_CONFIG.pdf.maxFileSizeBytes) {
+      const limitMb = Math.round(APP_CONFIG.pdf.maxFileSizeBytes / (1024 * 1024));
+      store.lastFailedFile = null;
+      store.appError = {
+        message: `文件大小超过 ${limitMb}MB 上限，请压缩或拆分后重新上传。`,
+        retryFn: () => triggerPdfUpload()
+      };
+      renderOverlays();
+      return;
+    }
+
+    store.appError = null;
+    store.lastFailedFile = file;
+    const uploadState = {
+      fileName: file.name,
+      statusText: '正在加载解析组件…',
+      currentPage: 0,
+      totalPages: 0,
+      cancelRequested: false,
+      loadingTask: null
+    };
+    store.uploadState = uploadState;
+    renderOverlays();
+
+    try {
+      const pdfjsLib = await ensurePdfJsReady();
+      if (uploadState.cancelRequested) return;
+
+      uploadState.statusText = '正在读取文件…';
+      renderOverlays();
+
+      const arrayBuffer = await file.arrayBuffer().catch(() => {
+        throw new Error('FILE_READ_FAILED');
+      });
+      if (uploadState.cancelRequested) return;
+
+      uploadState.statusText = '正在初始化解析器…';
+      renderOverlays();
+
+      const pdfDoc = await openPdfWithFallback(pdfjsLib, new Uint8Array(arrayBuffer), uploadState);
+      if (uploadState.cancelRequested) {
+        pdfDoc.destroy().catch(() => {});
+        return;
+      }
+
+      const numPages = pdfDoc.numPages || 0;
+      if (numPages > APP_CONFIG.pdf.maxPages) {
+        pdfDoc.destroy().catch(() => {});
+        throw new Error(`PAGE_LIMIT_EXCEEDED:${numPages}`);
+      }
+
+      const paperId = 'pdf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      const chunks = [];
+      let totalNonWsChars = 0;
+
+      uploadState.totalPages = numPages;
+      for (let p = 1; p <= numPages; p++) {
+        if (uploadState.cancelRequested) {
+          pdfDoc.destroy().catch(() => {});
+          return;
+        }
+        uploadState.currentPage = p;
+        uploadState.statusText = `正在解析第 ${p} / ${numPages} 页…`;
+        renderOverlays();
+
+        const page = await pdfDoc.getPage(p);
+        const textContent = await page.getTextContent();
+        const pageChunks = extractPageParagraphs(textContent, p, paperId);
+        for (const ch of pageChunks) {
+          chunks.push(ch);
+          totalNonWsChars += ch.text.replace(/\s+/g, '').length;
+        }
+        page.cleanup();
+
+        if (p % APP_CONFIG.pdf.yieldEveryPages === 0) {
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+
+      pdfDoc.destroy().catch(() => {});
+
+      if (totalNonWsChars < APP_CONFIG.pdf.minExtractedChars) {
+        throw new Error('SCANNED_PDF');
+      }
+
+      uploadState.statusText = '正在保存段落数据…';
+      renderOverlays();
+
+      await savePaperChunks(paperId, chunks);
+
+      const newPaper = {
+        id: paperId,
+        title: file.name.slice(0, APP_CONFIG.maxTitleLength),
+        authors: '',
+        fileName: file.name,
+        sourceType: 'user',
+        uploadedAt: Date.now(),
+        pageCount: numPages,
+        chunkCount: chunks.length,
+        sizeBytes: file.size
+      };
+
+      store.papers.unshift(newPaper);
+      store.conversations[paperId] = {
+        messages: [],
+        currentMode: '',
+        draft: '',
+        quotedText: ''
+      };
+      store.lastFailedFile = null;
+      store.uploadState = null;
+
+      savePersistedState();
+      showToast(`上传完成（${numPages} 页，${chunks.length} 段）`);
+
+      if (store.currentView === 'library') {
+        renderApp();
+      } else {
+        renderOverlays();
+      }
+    } catch (err) {
+      if (uploadState.cancelRequested || (err && err.code === 'USER_CANCELLED')) {
+        return;
+      }
+      store.uploadState = null;
+      let msg = 'PDF 解析失败，请重试。';
+      if (err && err.message === 'FILE_READ_FAILED') {
+        msg = '文件读取失败，请确认文件未被移动或占用后重试。';
+      } else if (err && err.message === 'SCANNED_PDF') {
+        msg = '暂不支持图片型 PDF（未检测到可提取文字）。';
+      } else if (err && typeof err.message === 'string' && err.message.startsWith('PAGE_LIMIT_EXCEEDED:')) {
+        const count = err.message.split(':')[1];
+        msg = `该 PDF 共 ${count} 页，超过 ${APP_CONFIG.pdf.maxPages} 页上限。`;
+      } else if (err && err.name === 'PasswordException') {
+        msg = '该 PDF 受密码保护，请先解除密码后再上传。';
+      } else if (isQuotaError(err)) {
+        msg = '浏览器存储空间已满，无法保存解析结果。请删除部分旧论文后重试。';
+      } else if (err && /加载/.test(err.message || '')) {
+        msg = `${err.message}，请检查网络连接后重试。`;
+      }
+      store.appError = {
+        message: msg,
+        retryFn: msg.includes('图片型') || msg.includes('页上限') || msg.includes('密码')
+          ? () => triggerPdfUpload()
+          : () => retryLastUpload()
+      };
+      renderOverlays();
     }
   }
 
@@ -2366,6 +3625,366 @@
     return header;
   }
 
+    function formatUploadTime(ts) {
+    if (!ts) return '示例内置';
+    const d = new Date(ts);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function formatFileSize(bytes) {
+    if (!bytes) return '';
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function getPaperTurnCount(paperId) {
+    const conv = store.conversations[paperId];
+    if (!conv || !Array.isArray(conv.messages)) return 0;
+    return conv.messages.filter(m => m.role === 'user').length;
+  }
+
+  function LibraryTopBar({ onUpload }) {
+    const header = document.createElement('header');
+    header.className = 'library-topbar';
+
+    const brand = document.createElement('div');
+    brand.className = 'library-brand';
+    brand.appendChild(createAuroraMark('sm', false));
+    const brandText = document.createElement('span');
+    brandText.className = 'library-brand-text';
+    brandText.textContent = BRAND.wordmark;
+    brand.appendChild(brandText);
+
+    const uploadBtn = document.createElement('button');
+    uploadBtn.type = 'button';
+    uploadBtn.className = 'library-upload-btn tap-target';
+    uploadBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>上传论文</span>`;
+    uploadBtn.onclick = onUpload;
+
+    header.append(brand, uploadBtn);
+    return header;
+  }
+
+  function PaperListItem(paper, { onOpen, onOpenActions, onRename, onDelete }) {
+    const wrap = document.createElement('div');
+    wrap.className = 'paper-item-wrap';
+    wrap.dataset.paperId = paper.id;
+
+    const actions = document.createElement('div');
+    actions.className = 'paper-swipe-actions';
+
+    const renameSwipeBtn = document.createElement('button');
+    renameSwipeBtn.type = 'button';
+    renameSwipeBtn.className = 'paper-swipe-btn is-rename';
+    renameSwipeBtn.textContent = '重命名';
+    renameSwipeBtn.onclick = (e) => {
+      e.stopPropagation();
+      onRename(paper.id);
+    };
+
+    const deleteSwipeBtn = document.createElement('button');
+    deleteSwipeBtn.type = 'button';
+    deleteSwipeBtn.className = 'paper-swipe-btn is-delete';
+    deleteSwipeBtn.textContent = '删除';
+    deleteSwipeBtn.onclick = (e) => {
+      e.stopPropagation();
+      onDelete(paper.id);
+    };
+    actions.append(renameSwipeBtn, deleteSwipeBtn);
+
+    const card = document.createElement('div');
+    card.className = 'paper-card' + (store.swipeOpenPaperId === paper.id ? ' is-swiped' : '');
+
+    const body = document.createElement('div');
+    body.className = 'paper-card-body';
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'paper-title-row';
+
+    const title = document.createElement('div');
+    title.className = 'paper-title';
+    title.textContent = paper.title;
+
+    const badge = document.createElement('span');
+    const isSample = paper.sourceType === 'sample';
+    badge.className = 'paper-source-badge ' + (isSample ? 'is-sample' : 'is-user');
+    badge.textContent = isSample ? '示例' : '我的论文';
+    titleRow.append(title, badge);
+
+    const subText = paper.authors || paper.fileName || '';
+    const sub = document.createElement('div');
+    sub.className = 'paper-sub';
+    sub.textContent = subText;
+
+    const turns = getPaperTurnCount(paper.id);
+    const metaParts = [formatUploadTime(paper.uploadedAt)];
+    if (paper.pageCount) metaParts.push(`${paper.pageCount} 页`);
+    if (paper.sizeBytes) metaParts.push(formatFileSize(paper.sizeBytes));
+    metaParts.push(turns > 0 ? `${turns} 轮对话` : '暂无对话');
+
+    const meta = document.createElement('div');
+    meta.className = 'paper-meta';
+    meta.innerHTML = metaParts
+      .map(text => `<span>${escapeHtml(text)}</span>`)
+      .join('<span class="paper-meta-dot">·</span>');
+
+    body.append(titleRow, sub, meta);
+
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'paper-more-btn tap-target';
+    moreBtn.setAttribute('aria-label', '论文操作');
+    moreBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/></svg>`;
+    moreBtn.onclick = (e) => {
+      e.stopPropagation();
+      onOpenActions(paper.id);
+    };
+
+    card.append(body, moreBtn);
+
+    // Swipe-left & long-press interactions
+    let startX = 0;
+    let startY = 0;
+    let baseOffset = 0;
+    let activePointerId = null;
+    let dragMode = null; // 'horizontal' | 'vertical' | null
+    let longPressTimer = null;
+    let suppressClick = false;
+
+    const clearLongPress = () => {
+      if (longPressTimer) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+    };
+
+    card.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.paper-more-btn')) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      startX = e.clientX;
+      startY = e.clientY;
+      activePointerId = e.pointerId;
+      dragMode = null;
+      suppressClick = false;
+      baseOffset = store.swipeOpenPaperId === paper.id ? -APP_CONFIG.swipeActionWidthPx : 0;
+
+      clearLongPress();
+      longPressTimer = setTimeout(() => {
+        suppressClick = true;
+        activePointerId = null;
+        onOpenActions(paper.id);
+      }, APP_CONFIG.longPressMs);
+    }, { passive: true });
+
+    card.addEventListener('pointermove', (e) => {
+      if (activePointerId !== e.pointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (Math.hypot(dx, dy) > 8) {
+        clearLongPress();
+      }
+      if (!dragMode) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          dragMode = 'horizontal';
+          card.classList.add('is-dragging');
+        } else if (Math.abs(dy) > 10) {
+          dragMode = 'vertical';
+        }
+      }
+      if (dragMode === 'horizontal') {
+        suppressClick = true;
+        const clamped = Math.max(-APP_CONFIG.swipeActionWidthPx - 18, Math.min(0, baseOffset + dx));
+        card.style.transform = `translate3d(${clamped}px, 0, 0)`;
+      }
+    }, { passive: true });
+
+    const finishPointer = (e) => {
+      clearLongPress();
+      if (activePointerId !== e.pointerId) return;
+      activePointerId = null;
+
+      if (dragMode === 'horizontal') {
+        card.classList.remove('is-dragging');
+        card.style.transform = '';
+        const dx = e.clientX - startX;
+        const finalOffset = baseOffset + dx;
+        if (finalOffset <= -APP_CONFIG.swipeOpenThresholdPx) {
+          if (store.swipeOpenPaperId && store.swipeOpenPaperId !== paper.id) {
+            const prevOpen = appRoot.querySelector('.paper-card.is-swiped');
+            if (prevOpen) prevOpen.classList.remove('is-swiped');
+          }
+          store.swipeOpenPaperId = paper.id;
+          card.classList.add('is-swiped');
+        } else {
+          if (store.swipeOpenPaperId === paper.id) store.swipeOpenPaperId = null;
+          card.classList.remove('is-swiped');
+        }
+      }
+      dragMode = null;
+    };
+
+    card.addEventListener('pointerup', finishPointer, { passive: true });
+    card.addEventListener('pointercancel', finishPointer, { passive: true });
+    card.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      suppressClick = true;
+      onOpenActions(paper.id);
+    });
+
+    card.addEventListener('click', () => {
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
+      if (store.swipeOpenPaperId) {
+        const openEl = appRoot.querySelector('.paper-card.is-swiped');
+        if (openEl) openEl.classList.remove('is-swiped');
+        store.swipeOpenPaperId = null;
+        return;
+      }
+      onOpen(paper.id);
+    });
+
+    wrap.append(actions, card);
+    return wrap;
+  }
+
+  function LibraryView({ papers, onUpload, onOpenPaper, onOpenActions, onRename, onDelete }) {
+    const view = document.createElement('div');
+    view.className = 'page-view is-transparent-bg';
+    view.dataset.view = 'library';
+
+    view.appendChild(LibraryTopBar({ onUpload }));
+
+    const scroll = document.createElement('div');
+    scroll.className = 'library-scroll';
+    scroll.id = 'libraryScroll';
+
+    if (!papers || papers.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'library-empty';
+      empty.appendChild(createAuroraMark('lg', false));
+      empty.insertAdjacentHTML('beforeend', `
+        <div class="library-empty-title">论文库还是空的</div>
+        <p class="library-empty-sub">上传一份 PDF 论文，${BRAND.name} 会帮你完成本地解析、翻译与问答。</p>
+      `);
+      const uploadBtn = document.createElement('button');
+      uploadBtn.type = 'button';
+      uploadBtn.className = 'library-empty-btn tap-target';
+      uploadBtn.textContent = '上传论文';
+      uploadBtn.onclick = onUpload;
+      empty.appendChild(uploadBtn);
+      scroll.appendChild(empty);
+    } else {
+      const userPapers = papers.filter(p => p.sourceType === 'user');
+      const samplePapers = papers.filter(p => p.sourceType !== 'user');
+
+      if (userPapers.length > 0) {
+        const sec = document.createElement('div');
+        sec.className = 'library-section-header';
+        sec.textContent = `我的论文 · ${userPapers.length}`;
+        scroll.appendChild(sec);
+        userPapers.forEach(p => {
+          scroll.appendChild(PaperListItem(p, {
+            onOpen: onOpenPaper,
+            onOpenActions,
+            onRename,
+            onDelete
+          }));
+        });
+      }
+
+      if (samplePapers.length > 0) {
+        const sec = document.createElement('div');
+        sec.className = 'library-section-header';
+        sec.textContent = `示例论文 · ${samplePapers.length}`;
+        scroll.appendChild(sec);
+        samplePapers.forEach(p => {
+          scroll.appendChild(PaperListItem(p, {
+            onOpen: onOpenPaper,
+            onOpenActions,
+            onRename,
+            onDelete
+          }));
+        });
+      }
+    }
+
+    view.appendChild(scroll);
+    return view;
+  }
+
+  function renderOverlays() {
+    let container = document.getElementById('floatingBanners');
+    if (!store.uploadState && !store.appError) {
+      if (container) container.remove();
+      return;
+    }
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'floatingBanners';
+      container.className = 'floating-banners';
+      appRoot.appendChild(container);
+    }
+    container.innerHTML = '';
+
+    if (store.uploadState) {
+      const u = store.uploadState;
+      const pct = u.totalPages > 0 ? Math.min(100, Math.round((u.currentPage / u.totalPages) * 100)) : 12;
+      const card = document.createElement('div');
+      card.className = 'pdf-progress-card';
+      card.innerHTML = `
+        <div class="pdf-progress-head">
+          <div class="pdf-progress-info">
+            <div class="pdf-progress-name">${escapeHtml(u.fileName)}</div>
+            <div class="pdf-progress-status">${escapeHtml(u.statusText)}</div>
+          </div>
+          <button type="button" class="pdf-progress-cancel tap-target" id="cancelUploadBtn">取消</button>
+        </div>
+        <div class="pdf-progress-track">
+          <div class="pdf-progress-fill" style="width:${pct}%"></div>
+        </div>
+      `;
+      card.querySelector('#cancelUploadBtn').onclick = cancelPdfUpload;
+      container.appendChild(card);
+    }
+
+    if (store.appError) {
+      const eBox = document.createElement('div');
+      eBox.className = 'global-error-banner';
+      eBox.setAttribute('role', 'alert');
+      const text = document.createElement('div');
+      text.className = 'global-error-text';
+      text.textContent = store.appError.message;
+
+      const actions = document.createElement('div');
+      actions.className = 'global-error-actions';
+      if (typeof store.appError.retryFn === 'function') {
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'banner-btn tap-target';
+        retryBtn.textContent = '重试';
+        retryBtn.onclick = store.appError.retryFn;
+        actions.appendChild(retryBtn);
+      }
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'banner-btn is-ghost tap-target';
+      closeBtn.setAttribute('aria-label', '关闭提示');
+      closeBtn.textContent = '×';
+      closeBtn.onclick = () => {
+        store.appError = null;
+        renderOverlays();
+      };
+      actions.appendChild(closeBtn);
+
+      eBox.append(text, actions);
+      container.appendChild(eBox);
+    }
+  }
+
   function CitationCard(citation) {
     const card = document.createElement('div');
     card.className = 'citation-card';
@@ -2733,7 +4352,12 @@
     return box;
   }
 
-  function BottomSheet({ open, view, contextMsgId, onClose, onNewChat, onSwitchPaper, onSelectMode, onShowAbout, onContextAction }) {
+    function BottomSheet({
+    open, view, contextMsgId, targetPaperId,
+    onClose, onRequestNewChat, onConfirmNewChat, onSwitchPaper,
+    onSelectMode, onShowAbout, onUploadPdf, onContextAction,
+    onOpenPaperFromSheet, onStartRename, onSubmitRename, onRequestDelete, onConfirmDelete
+  }) {
     const frag = document.createDocumentFragment();
 
     const backdrop = document.createElement('div');
@@ -2749,18 +4373,19 @@
     handle.className = 'sheet-handle';
     sheet.appendChild(handle);
 
+    const targetPaper = targetPaperId ? getPaperById(targetPaperId) : null;
+
     if (contextMsgId) {
       const title = document.createElement('div');
       title.className = 'sheet-section-title';
       title.textContent = '消息操作';
       sheet.appendChild(title);
 
-      const actions = [
+      [
         { key: 'copy', label: '复制内容' },
         { key: 'quote', label: '引用此段' },
         { key: 'regen', label: '重新生成' }
-      ];
-      actions.forEach(act => {
+      ].forEach(act => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sheet-item tap-target';
@@ -2768,6 +4393,129 @@
         btn.onclick = () => onContextAction(act.key, contextMsgId);
         sheet.appendChild(btn);
       });
+    } else if (view === 'confirmNewChat') {
+      const title = document.createElement('div');
+      title.className = 'sheet-section-title';
+      title.textContent = '清空当前论文对话';
+      sheet.appendChild(title);
+
+      const desc = document.createElement('p');
+      desc.className = 'sheet-confirm-desc';
+      desc.textContent = `确定要清空《${getCurrentPaper().title}》的对话记录吗？其他论文的对话不受影响，且无法恢复。`;
+      sheet.appendChild(desc);
+
+      const row = document.createElement('div');
+      row.className = 'sheet-btn-row';
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'sheet-btn is-secondary tap-target';
+      cancelBtn.textContent = '取消';
+      cancelBtn.onclick = onClose;
+
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'sheet-btn is-danger tap-target';
+      confirmBtn.textContent = '确认清空';
+      confirmBtn.onclick = onConfirmNewChat;
+
+      row.append(cancelBtn, confirmBtn);
+      sheet.appendChild(row);
+    } else if (view === 'paperActions' && targetPaper) {
+      const title = document.createElement('div');
+      title.className = 'sheet-section-title';
+      title.textContent = targetPaper.title;
+      sheet.appendChild(title);
+
+      const openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'sheet-item tap-target';
+      openBtn.textContent = '打开对话';
+      openBtn.onclick = () => onOpenPaperFromSheet(targetPaper.id);
+      sheet.appendChild(openBtn);
+
+      const renameBtn = document.createElement('button');
+      renameBtn.type = 'button';
+      renameBtn.className = 'sheet-item tap-target';
+      renameBtn.textContent = '重命名';
+      renameBtn.onclick = () => onStartRename(targetPaper.id);
+      sheet.appendChild(renameBtn);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'sheet-item is-danger tap-target';
+      delBtn.textContent = '删除论文';
+      delBtn.onclick = () => onRequestDelete(targetPaper.id);
+      sheet.appendChild(delBtn);
+    } else if (view === 'renamePaper' && targetPaper) {
+      const title = document.createElement('div');
+      title.className = 'sheet-section-title';
+      title.textContent = '重命名论文';
+      sheet.appendChild(title);
+
+      const formEl = document.createElement('form');
+      const inputEl = document.createElement('input');
+      inputEl.type = 'text';
+      inputEl.id = 'renamePaperInput';
+      inputEl.className = 'sheet-input';
+      inputEl.maxLength = APP_CONFIG.maxTitleLength;
+      inputEl.value = targetPaper.title;
+      inputEl.placeholder = '输入新的论文标题';
+      formEl.appendChild(inputEl);
+
+      if (store.renameError) {
+        const err = document.createElement('div');
+        err.className = 'sheet-inline-error';
+        err.textContent = store.renameError;
+        formEl.appendChild(err);
+      }
+
+      const row = document.createElement('div');
+      row.className = 'sheet-btn-row';
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'sheet-btn is-secondary tap-target';
+      cancelBtn.textContent = '取消';
+      cancelBtn.onclick = onClose;
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'submit';
+      saveBtn.className = 'sheet-btn is-primary tap-target';
+      saveBtn.textContent = '保存';
+
+      row.append(cancelBtn, saveBtn);
+      formEl.appendChild(row);
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        onSubmitRename(targetPaper.id, inputEl.value);
+      });
+      sheet.appendChild(formEl);
+    } else if (view === 'confirmDeletePaper' && targetPaper) {
+      const title = document.createElement('div');
+      title.className = 'sheet-section-title';
+      title.textContent = '删除论文';
+      sheet.appendChild(title);
+
+      const desc = document.createElement('p');
+      desc.className = 'sheet-confirm-desc';
+      desc.textContent = `确定要删除《${targetPaper.title}》吗？对应的对话记录和本地提取的段落内容也会一并清除。`;
+      sheet.appendChild(desc);
+
+      const row = document.createElement('div');
+      row.className = 'sheet-btn-row';
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'sheet-btn is-secondary tap-target';
+      cancelBtn.textContent = '取消';
+      cancelBtn.onclick = onClose;
+
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'sheet-btn is-danger tap-target';
+      confirmBtn.textContent = '确认删除';
+      confirmBtn.onclick = () => onConfirmDelete(targetPaper.id);
+
+      row.append(cancelBtn, confirmBtn);
+      sheet.appendChild(row);
     } else if (view === 'about') {
       const about = document.createElement('div');
       about.className = 'about-box';
@@ -2790,9 +4538,16 @@
       const newBtn = document.createElement('button');
       newBtn.type = 'button';
       newBtn.className = 'sheet-item tap-target';
-      newBtn.innerHTML = `<span>新对话<span class="sheet-item-sub">清空当前会话并重新开始</span></span>`;
-      newBtn.onclick = onNewChat;
+      newBtn.innerHTML = `<span>新对话<span class="sheet-item-sub">仅清空当前论文的对话记录</span></span>`;
+      newBtn.onclick = onRequestNewChat;
       sheet.appendChild(newBtn);
+
+      const uploadBtn = document.createElement('button');
+      uploadBtn.type = 'button';
+      uploadBtn.className = 'sheet-item tap-target';
+      uploadBtn.innerHTML = `<span>上传 PDF 论文<span class="sheet-item-sub">浏览器本地提取文字并保存到论文库</span></span>`;
+      uploadBtn.onclick = onUploadPdf;
+      sheet.appendChild(uploadBtn);
 
       const div1 = document.createElement('div');
       div1.className = 'sheet-divider';
@@ -2803,13 +4558,12 @@
       modeTitle.textContent = '当前模式';
       sheet.appendChild(modeTitle);
 
-      const modes = [
+      [
         { value: '', label: '自动识别' },
         { value: '翻译', label: '翻译模式' },
         { value: '解析', label: '解析模式' },
         { value: '总结', label: '总结模式' }
-      ];
-      modes.forEach(m => {
+      ].forEach(m => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sheet-item tap-target';
@@ -2828,13 +4582,15 @@
       paperTitle.textContent = '切换论文';
       sheet.appendChild(paperTitle);
 
-      PAPERS.forEach(paper => {
+      store.papers.forEach(paper => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sheet-item tap-target';
         const active = store.currentPaperId === paper.id;
+        const tag = paper.sourceType === 'sample' ? '示例' : '我的论文';
+        const sub = paper.authors || paper.fileName || tag;
         btn.innerHTML = `
-          <span>${escapeHtml(paper.title)}<span class="sheet-item-sub">${escapeHtml(paper.authors)}</span></span>
+          <span>${escapeHtml(paper.title)}<span class="sheet-item-sub">${escapeHtml(tag)} · ${escapeHtml(sub)}</span></span>
           ${active ? '<span class="sheet-item-check">阅读中</span>' : ''}
         `;
         btn.onclick = () => onSwitchPaper(paper.id);
@@ -3054,13 +4810,16 @@
     }
   }
 
-  function handleSend(rawText) {
+    function handleSend(rawText) {
     if (store.uiState === 'generating') return;
+    const conv = getActiveConv();
     const hadQuote = Boolean(store.quotedText);
     const fullQuestion = hadQuote
       ? `「引用：${store.quotedText}」\n${rawText}`
       : rawText;
 
+    clearTimeout(draftSaveTimer);
+    if (conv) conv.draft = '';
     store.quotedText = '';
     store.messages.push({
       id: 'u-' + Date.now(),
@@ -3127,6 +4886,7 @@
   }
 
   function renderMessagesOnly() {
+    if (store.currentView !== 'chat') return;
     const existingWrap = appRoot.querySelector('.message-area-wrap');
     if (!existingWrap) {
       renderApp();
@@ -3163,104 +4923,280 @@
     }, { passive: true });
   }
 
-  function renderApp() {
-    const prevInput = document.getElementById('composerInput');
-    const draftValue = prevInput ? prevInput.value : '';
-    const hadFocus = prevInput && document.activeElement === prevInput;
+    function stripCloneIds(node) {
+    if (node.id) node.removeAttribute('id');
+    node.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    return node;
+  }
 
-    const paper = getCurrentPaper();
+  function flushDraftNow() {
+    if (store.currentView !== 'chat') return;
+    const inputEl = document.getElementById('composerInput');
+    const conv = getActiveConv();
+    if (inputEl && conv) {
+      conv.draft = inputEl.value;
+      clearTimeout(draftSaveTimer);
+      savePersistedState();
+    }
+  }
+
+  function navigateToChat(paperId) {
+    if (!getPaperById(paperId)) return;
+    if (store.uiState === 'generating') {
+      handleStopGeneration();
+    }
+    store.swipeOpenPaperId = null;
+    store.sheetOpen = false;
+    store.contextMenuMsgId = null;
+
+    const oldViewEl = appRoot.querySelector('.page-view');
+    const exitingSnapshot = oldViewEl ? stripCloneIds(oldViewEl.cloneNode(true)) : null;
+
+    store.currentPaperId = paperId;
+    ensureConversation(paperId);
+    store.currentView = 'chat';
+    stickToBottom = true;
+    savePersistedState();
+    renderApp({ direction: 'forward', exitingSnapshot });
+  }
+
+  function navigateToLibrary() {
+    if (store.currentView === 'library') return;
+    flushDraftNow();
+    if (store.uiState === 'generating') {
+      handleStopGeneration();
+    }
+    store.sheetOpen = false;
+    store.contextMenuMsgId = null;
+    store.swipeOpenPaperId = null;
+
+    const oldViewEl = appRoot.querySelector('.page-view');
+    const exitingSnapshot = oldViewEl ? stripCloneIds(oldViewEl.cloneNode(true)) : null;
+
+    store.currentView = 'library';
+    setAppState('idle');
+    renderApp({ direction: 'back', exitingSnapshot });
+  }
+
+  function openPaperActionsSheet(paperId) {
+    store.swipeOpenPaperId = null;
+    store.sheetTargetPaperId = paperId;
+    store.contextMenuMsgId = null;
+    store.renameError = '';
+    store.sheetView = 'paperActions';
+    store.sheetOpen = true;
+    renderApp();
+  }
+
+  function handleRenamePaper(paperId, rawTitle) {
+    const clean = rawTitle.trim().slice(0, APP_CONFIG.maxTitleLength);
+    if (!clean) {
+      store.renameError = '标题不能为空';
+      renderApp();
+      return;
+    }
+    const paper = getPaperById(paperId);
+    if (paper) {
+      paper.title = clean;
+      savePersistedState();
+      showToast('已重命名');
+    }
+    store.renameError = '';
+    store.sheetOpen = false;
+    store.sheetTargetPaperId = null;
+    renderApp();
+  }
+
+  async function handleDeletePaper(paperId) {
+    const idx = store.papers.findIndex(p => p.id === paperId);
+    if (idx === -1) return;
+    if (store.currentPaperId === paperId && store.uiState === 'generating') {
+      handleStopGeneration();
+    }
+    store.papers.splice(idx, 1);
+    delete store.conversations[paperId];
+    store.swipeOpenPaperId = null;
+    store.sheetOpen = false;
+    store.sheetTargetPaperId = null;
+
+    await deletePaperChunks(paperId);
+
+    if (store.currentPaperId === paperId) {
+      store.currentPaperId = store.papers[0] ? store.papers[0].id : null;
+      if (store.currentView === 'chat') {
+        store.currentView = 'library';
+        setAppState('idle');
+      }
+    }
+    savePersistedState();
+    showToast('已删除论文');
+    renderApp();
+  }
+
+  function handleClearCurrentPaperChat() {
+    if (store.uiState === 'generating') {
+      handleStopGeneration();
+    }
+    const conv = getActiveConv();
+    if (conv) {
+      conv.messages = [];
+      conv.draft = '';
+      conv.quotedText = '';
+    }
+    store.sheetOpen = false;
+    setAppState('idle');
+    savePersistedState();
+    showToast('已清空当前论文对话');
+    renderApp();
+  }
+
+  function renderApp({ direction = '', exitingSnapshot = null } = {}) {
+    const hadFocus = store.currentView === 'chat' && document.activeElement && document.activeElement.id === 'composerInput';
     appRoot.innerHTML = '';
 
     // 0. Aurora Curtain Background Layer
     appRoot.appendChild(AuroraBackground());
 
-    // Left-edge swipe-back hint
+    // Left-edge swipe-back hint (chat view only)
     const edgeHint = document.createElement('div');
     edgeHint.className = 'edge-back-hint';
     edgeHint.id = 'edgeBackHint';
     edgeHint.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`;
     appRoot.appendChild(edgeHint);
 
-    // 1. TopBar
-    appRoot.appendChild(TopBar({
-      title: paper.title,
-      onBack: () => {
-        store.sheetView = 'menu';
-        store.contextMenuMsgId = null;
-        store.sheetOpen = true;
-        renderApp();
-      },
-      onMore: () => {
-        store.sheetView = 'menu';
-        store.contextMenuMsgId = null;
-        store.sheetOpen = true;
-        renderApp();
+    // Viewport container for animated page transitions
+    const viewport = document.createElement('div');
+    viewport.className = 'view-viewport';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activePageEl = null;
+
+    if (store.currentView === 'library') {
+      activePageEl = LibraryView({
+        papers: store.papers,
+        onUpload: triggerPdfUpload,
+        onOpenPaper: navigateToChat,
+        onOpenActions: openPaperActionsSheet,
+        onRename: (paperId) => {
+          store.swipeOpenPaperId = null;
+          store.sheetTargetPaperId = paperId;
+          store.contextMenuMsgId = null;
+          store.renameError = '';
+          store.sheetView = 'renamePaper';
+          store.sheetOpen = true;
+          renderApp();
+        },
+        onDelete: (paperId) => {
+          store.swipeOpenPaperId = null;
+          store.sheetTargetPaperId = paperId;
+          store.contextMenuMsgId = null;
+          store.sheetView = 'confirmDeletePaper';
+          store.sheetOpen = true;
+          renderApp();
+        }
+      });
+    } else {
+      const paper = getCurrentPaper();
+      activePageEl = document.createElement('div');
+      activePageEl.className = 'page-view is-transparent-bg';
+      activePageEl.dataset.view = 'chat';
+
+      activePageEl.appendChild(TopBar({
+        title: paper.title,
+        onBack: navigateToLibrary,
+        onMore: () => {
+          store.sheetView = 'menu';
+          store.contextMenuMsgId = null;
+          store.sheetTargetPaperId = null;
+          store.sheetOpen = true;
+          renderApp();
+        }
+      }));
+
+      activePageEl.appendChild(MessageList({
+        messages: store.messages,
+        onRetry: handleRetry
+      }));
+
+      const dock = document.createElement('div');
+      dock.className = 'bottom-dock';
+      dock.id = 'bottomDock';
+
+      dock.appendChild(QuickActions({
+        visible: store.uiState !== 'generating',
+        onSelect: (query) => handleSend(query)
+      }));
+
+      dock.appendChild(Composer({
+        isGenerating: store.uiState === 'generating',
+        quotedText: store.quotedText,
+        onClearQuote: () => {
+          store.quotedText = '';
+          savePersistedState();
+          renderApp();
+        },
+        onAttach: triggerPdfUpload,
+        onSend: handleSend,
+        onStop: handleStopGeneration
+      }));
+
+      activePageEl.appendChild(dock);
+    }
+
+    if (!reducedMotion && direction && exitingSnapshot) {
+      exitingSnapshot.classList.remove('enter-from-right', 'enter-from-left', 'exit-to-right', 'exit-to-left');
+      exitingSnapshot.classList.remove('is-transparent-bg');
+      if (direction === 'forward') {
+        exitingSnapshot.classList.add('exit-to-left');
+        activePageEl.classList.remove('is-transparent-bg');
+        activePageEl.classList.add('enter-from-right');
+      } else if (direction === 'back') {
+        exitingSnapshot.classList.add('exit-to-right');
+        activePageEl.classList.add('enter-from-left');
       }
-    }));
+      viewport.append(exitingSnapshot, activePageEl);
+      setTimeout(() => {
+        if (exitingSnapshot.parentNode) exitingSnapshot.remove();
+        activePageEl.classList.remove('enter-from-right', 'enter-from-left');
+        activePageEl.classList.add('is-transparent-bg');
+      }, APP_CONFIG.pageTransitionMs + 40);
+    } else {
+      viewport.appendChild(activePageEl);
+    }
 
-    // 2. MessageList
-    const msgWrap = MessageList({
-      messages: store.messages,
-      onRetry: handleRetry
-    });
-    appRoot.appendChild(msgWrap);
+    appRoot.appendChild(viewport);
 
-    // 3. Bottom Dock (QuickActions + Composer)
-    const dock = document.createElement('div');
-    dock.className = 'bottom-dock';
-    dock.id = 'bottomDock';
+    // Floating upload progress & error banners
+    renderOverlays();
 
-    dock.appendChild(QuickActions({
-      visible: store.uiState !== 'generating',
-      onSelect: (query) => handleSend(query)
-    }));
-
-    dock.appendChild(Composer({
-      isGenerating: store.uiState === 'generating',
-      quotedText: store.quotedText,
-      onClearQuote: () => {
-        store.quotedText = '';
-        renderApp();
-      },
-      onAttach: () => {
-        store.sheetView = 'menu';
-        store.contextMenuMsgId = null;
-        store.sheetOpen = true;
-        renderApp();
-      },
-      onSend: handleSend,
-      onStop: handleStopGeneration
-    }));
-
-    appRoot.appendChild(dock);
-
-    // 4. BottomSheet
+    // Shared BottomSheet
     appRoot.appendChild(BottomSheet({
       open: store.sheetOpen,
       view: store.sheetView,
       contextMsgId: store.contextMenuMsgId,
+      targetPaperId: store.sheetTargetPaperId,
       onClose: () => {
         store.sheetOpen = false;
         store.contextMenuMsgId = null;
+        store.sheetTargetPaperId = null;
+        store.renameError = '';
         renderApp();
       },
-      onNewChat: () => {
-        store.activeAbortId++;
-        store.activeStreamController = null;
-        setAppState('idle');
-        store.messages = [];
-        store.quotedText = '';
-        store.sheetOpen = false;
-        savePersistedState();
+      onRequestNewChat: () => {
+        store.sheetView = 'confirmNewChat';
         renderApp();
       },
+      onConfirmNewChat: handleClearCurrentPaperChat,
       onSwitchPaper: (paperId) => {
-        store.activeAbortId++;
-        store.activeStreamController = null;
-        setAppState('idle');
+        if (paperId === store.currentPaperId) {
+          store.sheetOpen = false;
+          renderApp();
+          return;
+        }
+        flushDraftNow();
+        if (store.uiState === 'generating') handleStopGeneration();
         store.currentPaperId = paperId;
-        store.messages = JSON.parse(JSON.stringify(getCurrentPaper().initialMessages));
-        store.quotedText = '';
+        ensureConversation(paperId);
         store.sheetOpen = false;
         stickToBottom = true;
         savePersistedState();
@@ -3277,20 +5213,71 @@
         store.sheetView = show ? 'about' : 'menu';
         renderApp();
       },
-      onContextAction: handleContextAction
+      onUploadPdf: () => {
+        store.sheetOpen = false;
+        renderApp();
+        triggerPdfUpload();
+      },
+      onContextAction: handleContextAction,
+      onOpenPaperFromSheet: (paperId) => {
+        store.sheetOpen = false;
+        store.sheetTargetPaperId = null;
+        navigateToChat(paperId);
+      },
+      onStartRename: (paperId) => {
+        store.sheetTargetPaperId = paperId;
+        store.renameError = '';
+        store.sheetView = 'renamePaper';
+        renderApp();
+      },
+      onSubmitRename: handleRenamePaper,
+      onRequestDelete: (paperId) => {
+        store.sheetTargetPaperId = paperId;
+        store.sheetView = 'confirmDeletePaper';
+        renderApp();
+      },
+      onConfirmDelete: handleDeletePaper
     }));
 
-    const list = document.getElementById('messageList');
-    if (list) {
-      bindMessageListScroll(list);
-      scrollToBottom(false);
+    // Bind chat view scroll & draft persistence
+    if (store.currentView === 'chat') {
+      const list = document.getElementById('messageList');
+      if (list) {
+        bindMessageListScroll(list);
+        scrollToBottom(false);
+      }
+
+      const nextInput = document.getElementById('composerInput');
+      if (nextInput) {
+        const conv = getActiveConv();
+        if (conv && conv.draft) {
+          nextInput.value = conv.draft;
+          nextInput.style.height = 'auto';
+          nextInput.style.height = Math.min(nextInput.scrollHeight, 88) + 'px';
+          const sendBtn = document.getElementById('composerSendBtn');
+          if (sendBtn && store.uiState !== 'generating') {
+            sendBtn.disabled = nextInput.value.trim().length === 0;
+          }
+        }
+        nextInput.addEventListener('input', () => {
+          const c = getActiveConv();
+          if (c) {
+            c.draft = nextInput.value;
+            scheduleDraftSave();
+          }
+        });
+        if (hadFocus) nextInput.focus();
+      }
     }
 
-    const nextInput = document.getElementById('composerInput');
-    if (nextInput && draftValue) {
-      nextInput.value = draftValue;
-      nextInput.dispatchEvent(new Event('input'));
-      if (hadFocus) nextInput.focus();
+    if (store.sheetOpen && store.sheetView === 'renamePaper') {
+      requestAnimationFrame(() => {
+        const renameInput = document.getElementById('renamePaperInput');
+        if (renameInput) {
+          renameInput.focus();
+          renameInput.select();
+        }
+      });
     }
   }
 
@@ -3514,16 +5501,17 @@
   }
 
   /* ==================== Left-Edge Swipe Right Visual Feedback ==================== */
-  (() => {
+    (() => {
     let tracking = false;
     let startX = 0;
     let startY = 0;
 
     appRoot.addEventListener('touchstart', (e) => {
+      if (store.currentView !== 'chat' || store.sheetOpen) return;
       if (e.touches.length !== 1) return;
       const touch = e.touches[0];
       const rect = appRoot.getBoundingClientRect();
-      if (touch.clientX - rect.left <= 24) {
+      if (touch.clientX - rect.left <= APP_CONFIG.swipeBackEdgePx) {
         tracking = true;
         startX = touch.clientX;
         startY = touch.clientY;
@@ -3544,7 +5532,7 @@
         }
         return;
       }
-      const progress = Math.min(1, dx / 72);
+      const progress = Math.min(1, dx / APP_CONFIG.swipeBackTriggerPx);
       if (hint) {
         hint.style.opacity = String(progress);
         hint.style.transform = `translate(${-100 + progress * 100}%, -50%)`;
@@ -3561,21 +5549,26 @@
         hint.style.opacity = '0';
         hint.style.transform = 'translate(-100%, -50%)';
       }
-      if (dx >= 72) {
-        store.sheetView = 'menu';
-        store.contextMenuMsgId = null;
-        store.sheetOpen = true;
-        renderApp();
+      if (dx >= APP_CONFIG.swipeBackTriggerPx) {
+        navigateToLibrary();
       }
     }, { passive: true });
   })();
 
   /* ==================== Init & Demo Auto-Trigger ==================== */
+    const pdfFileInput = document.getElementById('pdfFileInput');
+  if (pdfFileInput) {
+    pdfFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) processPdfFile(file);
+    });
+  }
+
   loadPersistedState();
   setAppState('idle');
   renderApp();
 
-  if (demoScenario && store.messages.length === 1 && store.messages[0].role === 'user') {
+  if (demoScenario && store.currentView === 'chat' && store.messages.length === 1 && store.messages[0].role === 'user') {
     runGeneration(store.messages[0].content);
   }
 </script>
